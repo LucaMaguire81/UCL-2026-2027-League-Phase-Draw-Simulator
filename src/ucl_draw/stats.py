@@ -279,7 +279,10 @@ def _chi_square_pvalue(chi_square: float, degrees: int) -> float:
 def _seed_label(stats: Stats) -> str:
     if stats.seed is None:
         return "random seeds"
-    return f"seed {stats.seed}..{stats.seed + stats.runs - 1}"
+    if stats.runs == 1:
+        return f"seed {stats.seed}"
+    last = stats.seed + (stats.runs - 1) * RUN_SEED_STRIDE
+    return f"seeds {stats.seed} to {last} in steps of {RUN_SEED_STRIDE}"
 
 
 def _derogation_summary(values: tuple[int, ...]) -> tuple[int, int, float, float, dict[int, int]]:

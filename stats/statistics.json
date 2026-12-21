@@ -1,0 +1,845 @@
+{
+  "runs": 1000,
+  "seed": 0,
+  "elapsed_seconds": 982.38,
+  "seconds_per_run": 0.982,
+  "draw": {
+    "valid": 1000,
+    "shape_invariants": 1000,
+    "unique_full_draws": 1000,
+    "duplicate_draws": 0
+  },
+  "calendar": {
+    "runs": 1000,
+    "valid": 1000,
+    "derogations": {
+      "min": 21,
+      "max": 46,
+      "mean": 35.83,
+      "stdev": 3.68,
+      "histogram": {
+        "21": 2,
+        "23": 1,
+        "26": 2,
+        "27": 5,
+        "28": 14,
+        "29": 24,
+        "30": 39,
+        "31": 38,
+        "32": 59,
+        "33": 77,
+        "34": 82,
+        "35": 103,
+        "36": 116,
+        "37": 95,
+        "38": 102,
+        "39": 83,
+        "40": 51,
+        "41": 55,
+        "42": 29,
+        "43": 13,
+        "44": 7,
+        "46": 3
+      }
+    },
+    "violation_categories": {
+      "first-two": 10900,
+      "last-two": 10714,
+      "three-in-a-row": 14218
+    },
+    "violation_teams": {
+      "Arsenal": 1005,
+      "Club Brugge": 1003,
+      "Barcelona": 996,
+      "RB Leipzig": 1009,
+      "Feyenoord": 981,
+      "Galatasaray": 1040,
+      "Lille": 1053,
+      "Roma": 976,
+      "AEK Athens": 1026,
+      "Slavia Prague": 1000,
+      "Napoli": 975,
+      "Sporting CP": 1036,
+      "Bodø/Glimt": 1010,
+      "Atlético Madrid": 1002,
+      "Porto": 1020,
+      "Liverpool": 1019,
+      "Aston Villa": 971,
+      "PSV Eindhoven": 950,
+      "LASK": 985,
+      "Bayern Munich": 1043,
+      "Manchester United": 1021,
+      "Paris Saint-Germain": 973,
+      "Real Betis": 965,
+      "Borussia Dortmund": 993,
+      "Como": 998,
+      "Shakhtar Donetsk": 1030,
+      "Slovan Bratislava": 1017,
+      "Viking": 959,
+      "Manchester City": 931,
+      "Real Madrid": 951,
+      "Inter Milan": 956,
+      "VfB Stuttgart": 949,
+      "Sabah": 1005,
+      "Fenerbahçe": 1039,
+      "Lens": 954,
+      "Villarreal": 991
+    }
+  },
+  "pairings": {
+    "distinct": 591,
+    "total_possible": 630,
+    "never_drawn": 39,
+    "mean": 228.57,
+    "stdev": 71.16,
+    "max": 448,
+    "chi_square": {
+      "value": 13956.32,
+      "dof": 629,
+      "per_dof": 22.188,
+      "p_value": 0.0
+    },
+    "coverage": {
+      "0 (never)": 39,
+      "1-4": 0,
+      "5-9": 0,
+      "10-14": 0,
+      "15+": 591
+    },
+    "most_frequent": {
+      "pair": "Arsenal vs Atlético Madrid",
+      "count": 448
+    },
+    "least_frequent": {
+      "pair": "Real Madrid vs Villarreal",
+      "count": 0
+    },
+    "top": [
+      {
+        "pair": "Arsenal vs Atlético Madrid",
+        "count": 448
+      },
+      {
+        "pair": "Inter Milan vs Villarreal",
+        "count": 425
+      },
+      {
+        "pair": "Atlético Madrid vs Manchester City",
+        "count": 420
+      },
+      {
+        "pair": "Barcelona vs Liverpool",
+        "count": 412
+      },
+      {
+        "pair": "Atlético Madrid vs Liverpool",
+        "count": 402
+      },
+      {
+        "pair": "Bayern Munich vs Villarreal",
+        "count": 399
+      },
+      {
+        "pair": "Arsenal vs Barcelona",
+        "count": 398
+      },
+      {
+        "pair": "Aston Villa vs Bayern Munich",
+        "count": 398
+      },
+      {
+        "pair": "Barcelona vs Manchester City",
+        "count": 395
+      },
+      {
+        "pair": "Paris Saint-Germain vs Villarreal",
+        "count": 393
+      }
+    ],
+    "rarest": [
+      {
+        "pair": "Real Madrid vs Villarreal",
+        "count": 0
+      },
+      {
+        "pair": "Real Betis vs Villarreal",
+        "count": 0
+      },
+      {
+        "pair": "Real Betis vs Real Madrid",
+        "count": 0
+      },
+      {
+        "pair": "RB Leipzig vs VfB Stuttgart",
+        "count": 0
+      },
+      {
+        "pair": "Porto vs Sporting CP",
+        "count": 0
+      },
+      {
+        "pair": "Napoli vs Roma",
+        "count": 0
+      },
+      {
+        "pair": "Manchester City vs Manchester United",
+        "count": 0
+      },
+      {
+        "pair": "Liverpool vs Manchester United",
+        "count": 0
+      },
+      {
+        "pair": "Liverpool vs Manchester City",
+        "count": 0
+      },
+      {
+        "pair": "Lille vs Paris Saint-Germain",
+        "count": 0
+      }
+    ]
+  },
+  "strength_of_schedule": {
+    "spread_stdev": 0.709,
+    "coefficient_correlation": -0.136,
+    "opponent_coverage": {
+      "min": 31,
+      "mean": 32.83,
+      "max": 35
+    },
+    "clubs": {
+      "Paris Saint-Germain": {
+        "avg_opponent_coefficient": 73.064,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 33
+      },
+      "Bayern Munich": {
+        "avg_opponent_coefficient": 72.099,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 32
+      },
+      "Real Madrid": {
+        "avg_opponent_coefficient": 74.324,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 31
+      },
+      "Liverpool": {
+        "avg_opponent_coefficient": 73.49,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 31
+      },
+      "Inter Milan": {
+        "avg_opponent_coefficient": 72.686,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 32
+      },
+      "Manchester City": {
+        "avg_opponent_coefficient": 73.446,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 31
+      },
+      "Arsenal": {
+        "avg_opponent_coefficient": 73.344,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 31
+      },
+      "Barcelona": {
+        "avg_opponent_coefficient": 74.533,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 31
+      },
+      "Atlético Madrid": {
+        "avg_opponent_coefficient": 74.249,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 31
+      },
+      "Borussia Dortmund": {
+        "avg_opponent_coefficient": 72.086,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 32
+      },
+      "Roma": {
+        "avg_opponent_coefficient": 72.647,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 32
+      },
+      "Sporting CP": {
+        "avg_opponent_coefficient": 73.215,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 34
+      },
+      "Aston Villa": {
+        "avg_opponent_coefficient": 74.354,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 31
+      },
+      "Porto": {
+        "avg_opponent_coefficient": 73.377,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 34
+      },
+      "Manchester United": {
+        "avg_opponent_coefficient": 74.468,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 31
+      },
+      "Club Brugge": {
+        "avg_opponent_coefficient": 73.324,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 35
+      },
+      "Real Betis": {
+        "avg_opponent_coefficient": 74.594,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 31
+      },
+      "PSV Eindhoven": {
+        "avg_opponent_coefficient": 73.17,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 34
+      },
+      "Feyenoord": {
+        "avg_opponent_coefficient": 73.243,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 34
+      },
+      "Lille": {
+        "avg_opponent_coefficient": 73.22,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 33
+      },
+      "Bodø/Glimt": {
+        "avg_opponent_coefficient": 73.825,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 34
+      },
+      "Napoli": {
+        "avg_opponent_coefficient": 72.954,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 32
+      },
+      "RB Leipzig": {
+        "avg_opponent_coefficient": 71.963,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 32
+      },
+      "Villarreal": {
+        "avg_opponent_coefficient": 74.817,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 31
+      },
+      "Fenerbahçe": {
+        "avg_opponent_coefficient": 73.916,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 34
+      },
+      "Shakhtar Donetsk": {
+        "avg_opponent_coefficient": 73.415,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 35
+      },
+      "Galatasaray": {
+        "avg_opponent_coefficient": 73.881,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 34
+      },
+      "Slavia Prague": {
+        "avg_opponent_coefficient": 73.112,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 35
+      },
+      "Slovan Bratislava": {
+        "avg_opponent_coefficient": 73.358,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 35
+      },
+      "VfB Stuttgart": {
+        "avg_opponent_coefficient": 72.406,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 32
+      },
+      "AEK Athens": {
+        "avg_opponent_coefficient": 73.79,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 35
+      },
+      "LASK": {
+        "avg_opponent_coefficient": 73.902,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 35
+      },
+      "Como": {
+        "avg_opponent_coefficient": 73.269,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 32
+      },
+      "Lens": {
+        "avg_opponent_coefficient": 73.418,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 33
+      },
+      "Viking": {
+        "avg_opponent_coefficient": 73.868,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 34
+      },
+      "Sabah": {
+        "avg_opponent_coefficient": 74.11,
+        "home": 4000,
+        "away": 4000,
+        "opponents_met": 35
+      }
+    }
+  },
+  "associations": {
+    "faced": {
+      "GRE": 8000,
+      "NED": 16000,
+      "ENG": 40000,
+      "ITA": 32000,
+      "GER": 32000,
+      "FRA": 24000,
+      "POR": 16000,
+      "AUT": 8000,
+      "ESP": 40000,
+      "TUR": 16000,
+      "CZE": 8000,
+      "NOR": 16000,
+      "SVK": 8000,
+      "BEL": 8000,
+      "AZE": 8000,
+      "UKR": 8000
+    },
+    "pairs": {
+      "GRE vs NED": 405,
+      "ENG vs GRE": 1064,
+      "GRE vs ITA": 971,
+      "GER vs GRE": 1005,
+      "ENG vs ITA": 5345,
+      "ENG vs FRA": 3870,
+      "ENG vs POR": 2822,
+      "ENG vs GER": 5389,
+      "AUT vs ENG": 1089,
+      "ESP vs TUR": 2471,
+      "ESP vs FRA": 3998,
+      "ENG vs ESP": 7948,
+      "ESP vs NED": 2461,
+      "ESP vs ITA": 5308,
+      "CZE vs ESP": 1042,
+      "ESP vs GER": 5269,
+      "GER vs NED": 1880,
+      "GRE vs NOR": 472,
+      "GER vs NOR": 1960,
+      "NOR vs TUR": 1041,
+      "NED vs NOR": 901,
+      "GER vs ITA": 3888,
+      "GER vs SVK": 991,
+      "BEL vs GRE": 231,
+      "BEL vs ESP": 1153,
+      "BEL vs GER": 930,
+      "FRA vs ITA": 2839,
+      "ITA vs POR": 1923,
+      "AZE vs ITA": 1009,
+      "ITA vs TUR": 1987,
+      "FRA vs TUR": 1549,
+      "ENG vs TUR": 2104,
+      "BEL vs NED": 449,
+      "FRA vs NED": 1283,
+      "ITA vs NED": 1968,
+      "NED vs TUR": 1045,
+      "GER vs TUR": 1991,
+      "AUT vs ITA": 982,
+      "AUT vs GRE": 278,
+      "AUT vs FRA": 768,
+      "AUT vs ESP": 1073,
+      "FRA vs NOR": 1518,
+      "CZE vs FRA": 736,
+      "FRA vs GER": 2841,
+      "ENG vs NOR": 2154,
+      "BEL vs ENG": 1386,
+      "ENG vs UKR": 1079,
+      "ENG vs SVK": 1115,
+      "ITA vs UKR": 1001,
+      "CZE vs ITA": 1003,
+      "NED vs POR": 997,
+      "BEL vs POR": 516,
+      "POR vs TUR": 808,
+      "GER vs POR": 1955,
+      "AUT vs GER": 994,
+      "AZE vs ESP": 1096,
+      "AZE vs GER": 954,
+      "AUT vs AZE": 247,
+      "ESP vs UKR": 1190,
+      "SVK vs UKR": 176,
+      "BEL vs CZE": 195,
+      "CZE vs TUR": 421,
+      "CZE vs SVK": 236,
+      "ITA vs SVK": 983,
+      "NOR vs SVK": 501,
+      "NOR vs POR": 848,
+      "AZE vs POR": 409,
+      "GER vs UKR": 923,
+      "ITA vs NOR": 1906,
+      "ESP vs NOR": 2317,
+      "ESP vs POR": 2484,
+      "GRE vs TUR": 401,
+      "FRA vs GRE": 734,
+      "BEL vs FRA": 578,
+      "AZE vs BEL": 214,
+      "AZE vs TUR": 412,
+      "TUR vs UKR": 581,
+      "AUT vs NED": 372,
+      "AUT vs TUR": 393,
+      "ENG vs NED": 2488,
+      "ESP vs GRE": 1109,
+      "AZE vs NED": 451,
+      "AZE vs NOR": 495,
+      "NED vs UKR": 466,
+      "FRA vs UKR": 696,
+      "POR vs UKR": 398,
+      "AZE vs CZE": 270,
+      "CZE vs UKR": 201,
+      "GRE vs SVK": 248,
+      "FRA vs SVK": 763,
+      "POR vs SVK": 441,
+      "AUT vs POR": 434,
+      "CZE vs GER": 1030,
+      "ESP vs SVK": 1081,
+      "GRE vs UKR": 197,
+      "CZE vs ENG": 1069,
+      "BEL vs TUR": 397,
+      "AUT vs CZE": 247,
+      "AZE vs FRA": 682,
+      "FRA vs POR": 1145,
+      "AZE vs ENG": 1078,
+      "CZE vs POR": 424,
+      "SVK vs TUR": 399,
+      "BEL vs NOR": 458,
+      "CZE vs GRE": 249,
+      "NED vs SVK": 405,
+      "AUT vs UKR": 187,
+      "CZE vs NOR": 448,
+      "GRE vs POR": 396,
+      "BEL vs ITA": 887,
+      "AZE vs GRE": 240,
+      "BEL vs UKR": 205,
+      "CZE vs NED": 429,
+      "AZE vs UKR": 211,
+      "AUT vs NOR": 492,
+      "AZE vs SVK": 232,
+      "AUT vs BEL": 208,
+      "NOR vs UKR": 489,
+      "AUT vs SVK": 236,
+      "BEL vs SVK": 193
+    },
+    "matrix": {
+      "AUT": {
+        "AZE": 247,
+        "BEL": 208,
+        "CZE": 247,
+        "ENG": 1089,
+        "ESP": 1073,
+        "FRA": 768,
+        "GER": 994,
+        "GRE": 278,
+        "ITA": 982,
+        "NED": 372,
+        "NOR": 492,
+        "POR": 434,
+        "SVK": 236,
+        "TUR": 393,
+        "UKR": 187
+      },
+      "AZE": {
+        "AUT": 247,
+        "BEL": 214,
+        "CZE": 270,
+        "ENG": 1078,
+        "ESP": 1096,
+        "FRA": 682,
+        "GER": 954,
+        "GRE": 240,
+        "ITA": 1009,
+        "NED": 451,
+        "NOR": 495,
+        "POR": 409,
+        "SVK": 232,
+        "TUR": 412,
+        "UKR": 211
+      },
+      "BEL": {
+        "AUT": 208,
+        "AZE": 214,
+        "CZE": 195,
+        "ENG": 1386,
+        "ESP": 1153,
+        "FRA": 578,
+        "GER": 930,
+        "GRE": 231,
+        "ITA": 887,
+        "NED": 449,
+        "NOR": 458,
+        "POR": 516,
+        "SVK": 193,
+        "TUR": 397,
+        "UKR": 205
+      },
+      "CZE": {
+        "AUT": 247,
+        "AZE": 270,
+        "BEL": 195,
+        "ENG": 1069,
+        "ESP": 1042,
+        "FRA": 736,
+        "GER": 1030,
+        "GRE": 249,
+        "ITA": 1003,
+        "NED": 429,
+        "NOR": 448,
+        "POR": 424,
+        "SVK": 236,
+        "TUR": 421,
+        "UKR": 201
+      },
+      "ENG": {
+        "AUT": 1089,
+        "AZE": 1078,
+        "BEL": 1386,
+        "CZE": 1069,
+        "ESP": 7948,
+        "FRA": 3870,
+        "GER": 5389,
+        "GRE": 1064,
+        "ITA": 5345,
+        "NED": 2488,
+        "NOR": 2154,
+        "POR": 2822,
+        "SVK": 1115,
+        "TUR": 2104,
+        "UKR": 1079
+      },
+      "ESP": {
+        "AUT": 1073,
+        "AZE": 1096,
+        "BEL": 1153,
+        "CZE": 1042,
+        "ENG": 7948,
+        "FRA": 3998,
+        "GER": 5269,
+        "GRE": 1109,
+        "ITA": 5308,
+        "NED": 2461,
+        "NOR": 2317,
+        "POR": 2484,
+        "SVK": 1081,
+        "TUR": 2471,
+        "UKR": 1190
+      },
+      "FRA": {
+        "AUT": 768,
+        "AZE": 682,
+        "BEL": 578,
+        "CZE": 736,
+        "ENG": 3870,
+        "ESP": 3998,
+        "GER": 2841,
+        "GRE": 734,
+        "ITA": 2839,
+        "NED": 1283,
+        "NOR": 1518,
+        "POR": 1145,
+        "SVK": 763,
+        "TUR": 1549,
+        "UKR": 696
+      },
+      "GER": {
+        "AUT": 994,
+        "AZE": 954,
+        "BEL": 930,
+        "CZE": 1030,
+        "ENG": 5389,
+        "ESP": 5269,
+        "FRA": 2841,
+        "GRE": 1005,
+        "ITA": 3888,
+        "NED": 1880,
+        "NOR": 1960,
+        "POR": 1955,
+        "SVK": 991,
+        "TUR": 1991,
+        "UKR": 923
+      },
+      "GRE": {
+        "AUT": 278,
+        "AZE": 240,
+        "BEL": 231,
+        "CZE": 249,
+        "ENG": 1064,
+        "ESP": 1109,
+        "FRA": 734,
+        "GER": 1005,
+        "ITA": 971,
+        "NED": 405,
+        "NOR": 472,
+        "POR": 396,
+        "SVK": 248,
+        "TUR": 401,
+        "UKR": 197
+      },
+      "ITA": {
+        "AUT": 982,
+        "AZE": 1009,
+        "BEL": 887,
+        "CZE": 1003,
+        "ENG": 5345,
+        "ESP": 5308,
+        "FRA": 2839,
+        "GER": 3888,
+        "GRE": 971,
+        "NED": 1968,
+        "NOR": 1906,
+        "POR": 1923,
+        "SVK": 983,
+        "TUR": 1987,
+        "UKR": 1001
+      },
+      "NED": {
+        "AUT": 372,
+        "AZE": 451,
+        "BEL": 449,
+        "CZE": 429,
+        "ENG": 2488,
+        "ESP": 2461,
+        "FRA": 1283,
+        "GER": 1880,
+        "GRE": 405,
+        "ITA": 1968,
+        "NOR": 901,
+        "POR": 997,
+        "SVK": 405,
+        "TUR": 1045,
+        "UKR": 466
+      },
+      "NOR": {
+        "AUT": 492,
+        "AZE": 495,
+        "BEL": 458,
+        "CZE": 448,
+        "ENG": 2154,
+        "ESP": 2317,
+        "FRA": 1518,
+        "GER": 1960,
+        "GRE": 472,
+        "ITA": 1906,
+        "NED": 901,
+        "POR": 848,
+        "SVK": 501,
+        "TUR": 1041,
+        "UKR": 489
+      },
+      "POR": {
+        "AUT": 434,
+        "AZE": 409,
+        "BEL": 516,
+        "CZE": 424,
+        "ENG": 2822,
+        "ESP": 2484,
+        "FRA": 1145,
+        "GER": 1955,
+        "GRE": 396,
+        "ITA": 1923,
+        "NED": 997,
+        "NOR": 848,
+        "SVK": 441,
+        "TUR": 808,
+        "UKR": 398
+      },
+      "SVK": {
+        "AUT": 236,
+        "AZE": 232,
+        "BEL": 193,
+        "CZE": 236,
+        "ENG": 1115,
+        "ESP": 1081,
+        "FRA": 763,
+        "GER": 991,
+        "GRE": 248,
+        "ITA": 983,
+        "NED": 405,
+        "NOR": 501,
+        "POR": 441,
+        "TUR": 399,
+        "UKR": 176
+      },
+      "TUR": {
+        "AUT": 393,
+        "AZE": 412,
+        "BEL": 397,
+        "CZE": 421,
+        "ENG": 2104,
+        "ESP": 2471,
+        "FRA": 1549,
+        "GER": 1991,
+        "GRE": 401,
+        "ITA": 1987,
+        "NED": 1045,
+        "NOR": 1041,
+        "POR": 808,
+        "SVK": 399,
+        "UKR": 581
+      },
+      "UKR": {
+        "AUT": 187,
+        "AZE": 211,
+        "BEL": 205,
+        "CZE": 201,
+        "ENG": 1079,
+        "ESP": 1190,
+        "FRA": 696,
+        "GER": 923,
+        "GRE": 197,
+        "ITA": 1001,
+        "NED": 466,
+        "NOR": 489,
+        "POR": 398,
+        "SVK": 176,
+        "TUR": 581
+      }
+    }
+  }
+}

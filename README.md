@@ -34,7 +34,8 @@ Matchday  Venue  Opponent
 - Reproducible results with `--seed`.
 - Outputs as a table, Markdown, JSON or CSV.
 - An interactive text menu, plus a scriptable command-line interface.
-- Statistics over many simulations.
+- Statistics over many simulations: pairing significance, coverage, draw
+  diversity and association pairings, with a committed 1000-run sample.
 
 ## Tech stack
 
@@ -81,6 +82,30 @@ python -m pip install -e ".[dev]"
 pytest
 ```
 
+## Statistics
+
+`ucl-draw --runs 1000 --seed 0 --stats-out stats` runs a batch and writes a
+Markdown report and a JSON summary. The committed report in [`stats/`](stats)
+comes from 1000 simulations with seed 0, so it can be reproduced exactly.
+Highlights:
+
+- **1000/1000** valid draws and calendars, with the shape invariants (four home,
+  four away, two clubs from each pot) holding in every run.
+- **591 of the 630** pairings appeared at least once. The 39 that never did are
+  exactly the same-association pairs, which the rules forbid: 10 English, 10
+  Spanish, 6 German, 6 Italian, 3 French and 4 from countries with two clubs.
+- Each club met **32.8** of its 35 possible opponents on average (min 31).
+- The schedule is almost equally hard for everyone: the mean opponent
+  coefficient runs from **72.0** (RB Leipzig) to **74.8** (Villarreal), a
+  standard deviation of **0.71** across the 36 clubs.
+- Article 17.02 stays out of reach: **35.8** derogations per run on average
+  (min 21, max 46), which matches the best-effort design.
+- **1000 distinct draws** in 1000 runs.
+- Chi-square against a uniform draw: **22.2 per degree of freedom**, p < 0.001.
+  The engine is therefore not uniform over all pairings, which is the trade-off
+  explained below: the country rule and the search heuristic make some pairings
+  much more likely than others.
+
 ## Project structure
 
 ```
@@ -96,6 +121,7 @@ src/ucl_draw/
 ├── menu.py          # interactive text menu
 └── cli.py           # command-line interface
 tests/               # unit and property-based tests
+stats/               # statistics from 1000 simulations
 docs/                # official UEFA reference documents
 ```
 
@@ -113,6 +139,8 @@ docs/                # official UEFA reference documents
   Counting how many ways each choice can be completed is a hard combinatorial
   problem, and the official competition does not guarantee theoretical
   uniformity either: it guarantees randomness within the rules and no deadlock.
+  The 1000-run statistics make the gap measurable: 22.2 chi-square per degree of
+  freedom, so some pairings come up several times more often than others.
 - **The calendar** guarantees the physical requirement, that each club plays
   once per matchday, by factorising the fixture graph into eight perfect
   matchings. The extra Article 17.02 balance rules (no more than two home or
@@ -137,6 +165,8 @@ docs/                # official UEFA reference documents
 - That the matchday calendar is a graph factorisation problem, and that some
   rules of the sport are genuinely unsatisfiable from a random draw.
 - How to keep the core pure and testable, with presentation and I/O separate.
+- That aggregate statistics can prove a property of the rules: the 39 pairings
+  that never occur in 1000 draws are exactly the ones the country rule forbids.
 - Automated testing, from unit tests to property-based tests, and CI.
 
 ## Future work
@@ -144,11 +174,10 @@ docs/                # official UEFA reference documents
 - Simulate match results and build the league table with the qualification
   outcomes (the current scope stops at the draw and the calendar).
 - A joint draw and calendar optimiser to satisfy Article 17.02 fully.
-- A committed statistics file generated from many thousands of simulations.
-- Small refinements to the statistics and the input checks: count each long run
-  of home or away games once, report never-drawn pairs in the least-frequent
-  pairing, derive per-run seeds without any chance of collision, and reject an
-  incomplete team list at the entry point.
+- Reject an incomplete or malformed team list at the entry point, instead of
+  silently dropping clubs whose pot is not 1 to 4.
+- A draw engine whose pairings are closer to uniform, and statistics over many
+  more simulations to measure it.
 
 ## Reference material
 
