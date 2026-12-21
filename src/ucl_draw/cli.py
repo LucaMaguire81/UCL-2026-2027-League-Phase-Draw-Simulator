@@ -157,7 +157,16 @@ def _write_stats(args: argparse.Namespace) -> int:
     out_dir = Path(args.stats_out)
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"running {runs} simulations, this may take a while...", file=sys.stderr)
-    stats = collect(runs, seed=args.seed, with_calendar=not args.no_schedule)
+
+    def progress(done: int, total: int) -> None:
+        print(f"  {done}/{total} runs", file=sys.stderr)
+
+    stats = collect(
+        runs,
+        seed=args.seed,
+        with_calendar=not args.no_schedule,
+        progress=progress if runs >= 100 else None,
+    )
     (out_dir / "statistics.md").write_text(format_report(stats), encoding="utf-8")
     (out_dir / "statistics.json").write_text(to_json(stats) + "\n", encoding="utf-8")
     print(f"wrote {out_dir / 'statistics.md'} and {out_dir / 'statistics.json'}")
