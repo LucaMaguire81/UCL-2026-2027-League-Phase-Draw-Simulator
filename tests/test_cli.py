@@ -1,0 +1,37 @@
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from ucl_draw.cli import main
+
+
+def test_default_run_succeeds(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--seed", "1", "--no-schedule"]) == 0
+    assert capsys.readouterr().out.strip() != ""
+
+
+def test_json_format(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--seed", "1", "--no-schedule", "--format", "json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert len(payload["fixtures"]) == 144
+
+
+def test_team_view(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--team", "Sporting", "--seed", "1", "--no-schedule"]) == 0
+    assert len(capsys.readouterr().out.strip().splitlines()) == 10
+
+
+def test_unknown_team_errors() -> None:
+    assert main(["--team", "Nonexistent"]) == 2
+
+
+def test_validate_reports_a_valid_draw(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--seed", "1", "--no-schedule", "--validate"]) == 0
+    assert "draw: valid" in capsys.readouterr().out
+
+
+def test_runs_prints_a_summary(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--seed", "0", "--runs", "2", "--no-schedule"]) == 0
+    assert "ran 2 simulations" in capsys.readouterr().out
