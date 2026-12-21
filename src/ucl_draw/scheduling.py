@@ -63,6 +63,11 @@ def _perfect_matching(edges: list[Fixture], rng: random.Random) -> list[Fixture]
         adjacency[edge.away].add(edge.home)
         by_pair[frozenset((edge.home, edge.away))] = edge
 
+    # A fixed rank per club: sets iterate in hash order, and string hashing is
+    # salted per process, so every choice below is tie-broken by this rank to
+    # keep a fixed seed reproducible across runs.
+    rank = {team: index for index, team in enumerate(sorted(adjacency, key=lambda t: t.name))}
+
     unmatched = set(adjacency)
     partner: dict[Team, Team] = {}
     nodes = 0
@@ -74,8 +79,8 @@ def _perfect_matching(edges: list[Fixture], rng: random.Random) -> list[Fixture]
             raise _BudgetExceeded
         if not unmatched:
             return True
-        vertex = min(unmatched, key=lambda item: len(adjacency[item] & unmatched))
-        neighbours = list(adjacency[vertex] & unmatched)
+        vertex = min(unmatched, key=lambda item: (len(adjacency[item] & unmatched), rank[item]))
+        neighbours = sorted(adjacency[vertex] & unmatched, key=lambda item: rank[item])
         rng.shuffle(neighbours)
         for neighbour in neighbours:
             unmatched.discard(vertex)
@@ -122,7 +127,7 @@ def _order_matchdays(
 
     def cost(order: list[int]) -> int:
         total = 0
-        for team in teams:
+        for team in sorted(teams, key=lambda t: t.name):
             pattern = [is_home(team, index) for index in order]
             total += _sequence_penalty(pattern)
         return total

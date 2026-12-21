@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
+
 from ucl_draw.data import TEAMS
 from ucl_draw.draw import draw
 from ucl_draw.models import Schedule
@@ -36,6 +40,24 @@ def test_every_fixture_is_scheduled_exactly_once() -> None:
 
 def test_calendar_is_reproducible() -> None:
     assert schedule(DRAW, seed=7) == schedule(DRAW, seed=7)
+
+
+def test_calendar_is_reproducible_across_processes() -> None:
+    # Set iteration uses hash order, and Python salts string hashing per
+    # process, so the same seed is only reproducible if the calendar never
+    # depends on that order. Two hash seeds in separate processes expose it.
+    def run(hash_seed: str) -> str:
+        env = {**os.environ, "PYTHONHASHSEED": hash_seed}
+        completed = subprocess.run(
+            [sys.executable, "-m", "ucl_draw", "--seed", "1", "--format", "csv"],
+            capture_output=True,
+            text=True,
+            check=True,
+            env=env,
+        )
+        return completed.stdout
+
+    assert run("0") == run("1")
 
 
 def test_derogations_are_reported_as_text() -> None:
