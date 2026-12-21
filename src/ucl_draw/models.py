@@ -48,3 +48,21 @@ class DrawResult:
     def fixtures_for(self, team: Team) -> tuple[Fixture, ...]:
         """Return every fixture that involves the given team."""
         return tuple(f for f in self.fixtures if f.home == team or f.away == team)
+
+
+@dataclass(frozen=True)
+class Schedule:
+    """The league phase calendar: eight matchdays of eighteen fixtures each.
+
+    ``matchdays[0]`` is matchday 1.
+    """
+
+    matchdays: tuple[tuple[Fixture, ...], ...]
+
+
+@dataclass(frozen=True)
+class Scheduled:
+    """A calendar plus any Article 17.02 rules it could not satisfy."""
+
+    schedule: Schedule
+    derogations: tuple[str, ...]
