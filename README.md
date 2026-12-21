@@ -13,14 +13,14 @@ and its eight-matchday calendar, following the official competition rules.
 $ ucl-draw --team Sporting --seed 1
 Matchday  Venue  Opponent
 --------  -----  -------------
-1         A      Aston Villa
-2         H      Lens
+1         H      Lens
+2         A      Barcelona
 3         A      VfB Stuttgart
 4         H      PSV
-5         A      Barcelona
-6         H      Galatasaray
-7         H      Liverpool
-8         A      Fenerbahçe
+5         A      Fenerbahçe
+6         H      Liverpool
+7         A      Aston Villa
+8         H      Galatasaray
 ```
 
 ## Features
@@ -28,7 +28,7 @@ Matchday  Venue  Opponent
 - Reproduces the official draw: four pots of nine, two opponents per pot (one
   home and one away), never a club from the same country and at most two
   opponents from any other country.
-- Independently validates every result.
+- Validates every result, re-deriving each count from the fixtures.
 - Builds the eight-matchday calendar, where each club plays exactly once per
   matchday.
 - Reproducible results with `--seed`.
@@ -44,13 +44,25 @@ Matchday  Venue  Opponent
 
 ## How to run
 
+Requires Python 3.10 or newer and nothing else. Install it into a virtual
+environment once:
+
 ```bash
-git clone https://github.com/LucaMaguire81/UCL-2026-2027-League-Phase-Draw-Simulator.git
-cd UCL-2026-2027-League-Phase-Draw-Simulator
-python -m pip install -e . && python -m ucl_draw
+python -m pip install -e .
 ```
 
-The last command opens the interactive menu. For scripted use:
+Then, with no arguments, the program opens an interactive text menu:
+
+```bash
+ucl-draw
+```
+
+The menu is the easiest way to use it: `1` generates a draw and its calendar
+(you can type a seed for a reproducible result), `2` shows all eight matchdays,
+`3` shows one club's fixtures, `4` exports the result and `5` validates it.
+`python -m ucl_draw` does exactly the same as `ucl-draw`.
+
+Anything you can do in the menu is also available as flags, for scripting:
 
 ```bash
 ucl-draw --seed 1                 # full calendar, eight matchdays
@@ -58,6 +70,7 @@ ucl-draw --seed 1 --no-schedule   # only the draw
 ucl-draw --team Sporting --seed 1 # one club's fixtures
 ucl-draw --seed 1 --validate      # check the draw and the calendar
 ucl-draw --seed 1 --format csv    # export to CSV
+ucl-draw --seed 1 --out draw.csv  # write the result to a file
 ucl-draw --runs 100               # statistics over 100 simulations
 ```
 
@@ -93,7 +106,8 @@ docs/                # official UEFA reference documents
   writing a few things (tables) by hand.
 - **The draw engine** fills eight seats per club (two per pot, one home and one
   away) using randomised backtracking with a most-constrained-first heuristic,
-  so it never deadlocks. A fixed seed makes a result reproducible.
+  so it does not get stuck. A fixed seed makes a result reproducible, and the
+  CLI reports a clear error if the attempt budget ever runs out.
 - **Uniformity trade-off.** The draw is unpredictable and fair in practice, but
   it does not guarantee a perfectly uniform distribution over all valid draws.
   Counting how many ways each choice can be completed is a hard combinatorial
@@ -131,6 +145,10 @@ docs/                # official UEFA reference documents
   outcomes (the current scope stops at the draw and the calendar).
 - A joint draw and calendar optimiser to satisfy Article 17.02 fully.
 - A committed statistics file generated from many thousands of simulations.
+- Small refinements to the statistics and the input checks: count each long run
+  of home or away games once, report never-drawn pairs in the least-frequent
+  pairing, derive per-run seeds without any chance of collision, and reject an
+  incomplete team list at the entry point.
 
 ## Reference material
 

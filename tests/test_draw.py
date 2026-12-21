@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from ucl_draw.data import TEAMS
 from ucl_draw.draw import draw
 from ucl_draw.validator import validate
@@ -40,3 +42,12 @@ def test_forbidden_fixture_is_respected() -> None:
         for fixture in result.fixtures
     )
     assert validate(result, forbidden=forbidden) == []
+
+
+def test_draw_raises_when_every_fixture_is_forbidden() -> None:
+    one_per_pot = tuple(next(team for team in TEAMS if team.pot == pot) for pot in (1, 2, 3, 4))
+    forbidden = frozenset(
+        (home.name, away.name) for home in one_per_pot for away in one_per_pot if home is not away
+    )
+    with pytest.raises(RuntimeError, match="could not complete"):
+        draw(one_per_pot, forbidden=forbidden, max_attempts=5)

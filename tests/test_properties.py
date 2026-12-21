@@ -11,7 +11,7 @@ from ucl_draw.scheduling import schedule
 from ucl_draw.validator import validate, validate_schedule
 
 
-@settings(max_examples=5, deadline=None)
+@settings(max_examples=25, deadline=None)
 @given(seed=st.integers(min_value=0, max_value=100_000))
 def test_draw_is_always_valid(seed: int) -> None:
     result = draw(TEAMS, seed=seed)
@@ -19,7 +19,7 @@ def test_draw_is_always_valid(seed: int) -> None:
     assert validate(result) == []
 
 
-@settings(max_examples=3, deadline=None)
+@settings(max_examples=10, deadline=None)
 @given(seed=st.integers(min_value=0, max_value=100_000))
 def test_calendar_is_always_valid(seed: int) -> None:
     result = draw(TEAMS, seed=seed)
