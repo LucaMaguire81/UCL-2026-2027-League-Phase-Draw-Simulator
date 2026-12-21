@@ -1,0 +1,27 @@
+# --- Internal working documents (local only, never published) ---
+PROJECT-PLAN.md
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# --- Testing / tooling caches ---
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Editors / OS ---
+.DS_Store
+.idea/
+.vscode/
+
+# --- Local outputs (generated artifacts) ---
+out/
