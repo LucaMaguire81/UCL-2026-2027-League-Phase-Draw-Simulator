@@ -13,6 +13,7 @@ import json
 from collections.abc import Iterator
 
 from .models import DrawResult, Fixture, Scheduled, Team
+from .validator import validate, validate_schedule
 
 
 def rich_available() -> bool:
@@ -165,3 +166,31 @@ def render_csv(headers: tuple[str, ...], rows: list[tuple]) -> str:
     for row in rows:
         writer.writerow([_cell(cell) for cell in row])
     return buffer.getvalue().rstrip("\n")
+
+
+def format_validation(result: DrawResult, scheduled: Scheduled | None) -> str:
+    """Human-readable report of the draw and calendar checks."""
+    lines: list[str] = []
+    problems = validate(result)
+    if problems:
+        lines.append("draw problems:")
+        lines.extend(f"  - {problem}" for problem in problems)
+    else:
+        lines.append("draw: valid")
+
+    if scheduled is None:
+        return "\n".join(lines)
+
+    calendar_problems = validate_schedule(scheduled.schedule)
+    if calendar_problems:
+        lines.append("calendar problems:")
+        lines.extend(f"  - {problem}" for problem in calendar_problems)
+    else:
+        lines.append("calendar: valid")
+
+    derogations = list(scheduled.derogations)
+    lines.append(f"calendar derogations: {len(derogations)}")
+    lines.extend(f"  - {message}" for message in derogations[:5])
+    if len(derogations) > 5:
+        lines.append(f"  ... and {len(derogations) - 5} more")
+    return "\n".join(lines)
