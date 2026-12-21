@@ -24,6 +24,9 @@ classifiers = [
 rich = ["rich>=13.0"]
 dev = ["pytest>=7.4", "pytest-cov>=5.0", "ruff>=0.5"]
 
+[project.scripts]
+ucl-draw = "ucl_draw.cli:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/ucl_draw"]
 
