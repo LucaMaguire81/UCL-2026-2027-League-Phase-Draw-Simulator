@@ -2,8 +2,9 @@
 
 Given a DrawResult, ``validate`` reports every Article 16.02 rule (and the
 optional 16.03 condition) that the draw breaks. An empty list means the draw
-is valid. The validator does not share code with the engine, so it can catch
-the engine's mistakes.
+is valid. The validator re-derives every count independently, but it shares the
+rule definitions in ``constraints`` with the engine: a bug in those rules would
+affect both.
 """
 
 from __future__ import annotations

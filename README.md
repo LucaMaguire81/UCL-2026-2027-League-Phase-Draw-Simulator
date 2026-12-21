@@ -77,7 +77,7 @@ src/ucl_draw/
 ├── constraints.py   # Article 16 rules
 ├── draw.py          # the draw engine
 ├── scheduling.py    # the matchday calendar
-├── validator.py     # independent checks
+├── validator.py     # rule re-checks
 ├── output.py        # table, Markdown, JSON, CSV
 ├── stats.py         # statistics over many simulations
 ├── menu.py          # interactive text menu
@@ -109,8 +109,10 @@ docs/                # official UEFA reference documents
   needs a joint draw and calendar optimiser, which is out of scope here.
 - **Article 16.03** (an optional rule barring the same fixture at the same home
   ground for three seasons) is implemented and off by default.
-- **Two independent checks.** The engine produces a result, and a separate
-  validator re-checks every rule, so a bug in one is unlikely to pass unnoticed.
+- **Two checks.** The engine produces a result, and a separate validator
+  re-derives every count and re-checks each rule, so a slip in the engine's
+  bookkeeping is unlikely to pass unnoticed. It shares the rule definitions in
+  `constraints.py` with the engine, so a bug in a rule itself would affect both.
 
 ## What I learned
 

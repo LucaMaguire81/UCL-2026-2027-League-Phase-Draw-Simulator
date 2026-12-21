@@ -88,8 +88,14 @@ def _generate(state: _State, read, write) -> None:
     except ValueError:
         write("That is not a number; using a random seed.")
         seed = random.randrange(1_000_000)
-    state.result = draw(TEAMS, seed=seed)
-    state.scheduled = schedule(state.result, seed=seed)
+    try:
+        result = draw(TEAMS, seed=seed)
+        scheduled = schedule(result, seed=seed)
+    except RuntimeError as exc:
+        write(f"Could not generate: {exc}. Try a different seed.")
+        return
+    state.result = result
+    state.scheduled = scheduled
     state.seed = seed
     write(f"Generated a draw and calendar (seed={seed}).")
 

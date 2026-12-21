@@ -98,8 +98,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: unknown team '{args.team}'", file=sys.stderr)
             return 2
 
-    result = draw(TEAMS, seed=args.seed)
-    scheduled = None if args.no_schedule else schedule(result, seed=args.seed)
+    try:
+        result = draw(TEAMS, seed=args.seed)
+        scheduled = None if args.no_schedule else schedule(result, seed=args.seed)
+    except RuntimeError as exc:
+        print(f"error: {exc}; try a different seed", file=sys.stderr)
+        return 2
     text = format_output(
         args.format,
         draw_result=result,

@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Simulate the UEFA Champions League 2026/27 league phase draw and match calendar in pure Python."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "Lucas Tavares" }]
 keywords = ["uefa", "champions-league", "football", "simulation", "draw"]
 classifiers = [

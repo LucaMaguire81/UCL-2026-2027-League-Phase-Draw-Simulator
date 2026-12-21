@@ -67,6 +67,7 @@ def format_output(
         headers = ("Matchday", "Venue", "Opponent")
         display = [(matchday, venue, opponent.short_name) for matchday, venue, opponent in rows]
         payload = {
+            "seed": seed,
             "team": team.name,
             "fixtures": [
                 {"matchday": matchday, "venue": venue, "opponent": opponent.name}
