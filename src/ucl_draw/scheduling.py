@@ -154,25 +154,41 @@ def _sequence_penalty(pattern: list[int]) -> int:
     return penalty
 
 
-def _derogations(calendar: Schedule) -> tuple[str, ...]:
+def violations(calendar: Schedule) -> list[tuple[str, str, str]]:
+    """Article 17.02 violations as (category, team name, message).
+
+    Categories are "three-in-a-row", "first-two" and "last-two".
+    """
     home: dict[Team, list[int]] = defaultdict(list)
     for matchday, day in enumerate(calendar.matchdays, start=1):
         for fixture in day:
             home[fixture.home].append(matchday)
 
-    messages: list[str] = []
+    found: list[tuple[str, str, str]] = []
     for team, home_days in home.items():
         pattern = [1 if day in home_days else 0 for day in range(1, MATCHDAYS + 1)]
         for i in range(2, len(pattern)):
             if pattern[i] == pattern[i - 1] == pattern[i - 2]:
                 kind = "home" if pattern[i] else "away"
-                messages.append(
-                    f"{team.name}: three {kind} matches in a row (matchdays {i - 1}-{i + 1})"
+                found.append(
+                    (
+                        "three-in-a-row",
+                        team.name,
+                        f"{team.name}: three {kind} matches in a row (matchdays {i - 1}-{i + 1})",
+                    )
                 )
         if len(pattern) >= 2 and pattern[0] == pattern[1]:
             kind = "home" if pattern[0] else "away"
-            messages.append(f"{team.name}: both of the first two matchdays are {kind}")
+            found.append(
+                ("first-two", team.name, f"{team.name}: both of the first two matchdays are {kind}")
+            )
         if len(pattern) >= 2 and pattern[-2] == pattern[-1]:
             kind = "home" if pattern[-1] else "away"
-            messages.append(f"{team.name}: both of the last two matchdays are {kind}")
-    return tuple(messages)
+            found.append(
+                ("last-two", team.name, f"{team.name}: both of the last two matchdays are {kind}")
+            )
+    return found
+
+
+def _derogations(calendar: Schedule) -> tuple[str, ...]:
+    return tuple(message for _, _, message in violations(calendar))
