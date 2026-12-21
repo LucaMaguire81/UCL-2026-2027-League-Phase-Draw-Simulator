@@ -12,7 +12,15 @@ from .menu import run_menu
 from .models import Team
 from .output import format_output, format_validation
 from .scheduling import schedule
-from .stats import MAX_RUNS, WARN_RUNS, collect, format_stats
+from .stats import (
+    BATCH_MAX_RUNS,
+    MAX_RUNS,
+    WARN_RUNS,
+    collect,
+    format_report,
+    format_stats,
+    to_json,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -44,6 +52,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--out", default=None, help="write the result to this file")
     parser.add_argument(
+        "--stats-out",
+        default=None,
+        help="run many simulations and write statistics.md and statistics.json to this directory",
+    )
+    parser.add_argument(
         "--validate",
         action="store_true",
         help="check the draw and the calendar and report any problems",
@@ -73,6 +86,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.menu:
         return run_menu()
 
+    if args.stats_out is not None:
+        return _write_stats(args)
     if max(1, args.runs) > 1:
         return _run_many(args)
 
@@ -120,5 +135,27 @@ def _run_many(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
     stats = collect(runs, seed=args.seed, with_calendar=not args.no_schedule)
+    print(format_stats(stats))
+    return 0
+
+
+def _write_stats(args: argparse.Namespace) -> int:
+    runs = max(1, args.runs)
+    if runs == 1:
+        print("error: --stats-out needs --runs greater than 1", file=sys.stderr)
+        return 2
+    if runs > BATCH_MAX_RUNS:
+        print(
+            f"error: too many runs ({runs}); the maximum allowed is {BATCH_MAX_RUNS}",
+            file=sys.stderr,
+        )
+        return 2
+    out_dir = Path(args.stats_out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    print(f"running {runs} simulations, this may take a while...", file=sys.stderr)
+    stats = collect(runs, seed=args.seed, with_calendar=not args.no_schedule)
+    (out_dir / "statistics.md").write_text(format_report(stats), encoding="utf-8")
+    (out_dir / "statistics.json").write_text(to_json(stats) + "\n", encoding="utf-8")
+    print(f"wrote {out_dir / 'statistics.md'} and {out_dir / 'statistics.json'}")
     print(format_stats(stats))
     return 0

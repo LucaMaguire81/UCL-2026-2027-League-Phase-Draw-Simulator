@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -41,3 +42,13 @@ def test_runs_prints_a_summary(capsys: pytest.CaptureFixture[str]) -> None:
 def test_too_many_runs_is_refused(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--runs", str(MAX_RUNS + 1), "--no-schedule"]) == 2
     assert "too many runs" in capsys.readouterr().err
+
+
+def test_stats_out_writes_files(tmp_path: Path) -> None:
+    assert main(["--runs", "2", "--no-schedule", "--stats-out", str(tmp_path)]) == 0
+    assert (tmp_path / "statistics.md").exists()
+    assert (tmp_path / "statistics.json").exists()
+
+
+def test_stats_out_needs_multiple_runs(tmp_path: Path) -> None:
+    assert main(["--stats-out", str(tmp_path)]) == 2
