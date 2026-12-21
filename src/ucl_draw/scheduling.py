@@ -172,16 +172,23 @@ def violations(calendar: Schedule) -> list[tuple[str, str, str]]:
     found: list[tuple[str, str, str]] = []
     for team, home_days in home.items():
         pattern = [1 if day in home_days else 0 for day in range(1, MATCHDAYS + 1)]
-        for i in range(2, len(pattern)):
-            if pattern[i] == pattern[i - 1] == pattern[i - 2]:
-                kind = "home" if pattern[i] else "away"
+        index = 2
+        while index < len(pattern):
+            if pattern[index] == pattern[index - 1] == pattern[index - 2]:
+                start = index - 2
+                while index + 1 < len(pattern) and pattern[index + 1] == pattern[start]:
+                    index += 1
+                kind = "home" if pattern[start] else "away"
+                length = index - start + 1
                 found.append(
                     (
                         "three-in-a-row",
                         team.name,
-                        f"{team.name}: three {kind} matches in a row (matchdays {i - 1}-{i + 1})",
+                        f"{team.name}: {length} {kind} matches in a row "
+                        f"(matchdays {start + 1}-{index + 1})",
                     )
                 )
+            index += 1
         if len(pattern) >= 2 and pattern[0] == pattern[1]:
             kind = "home" if pattern[0] else "away"
             found.append(
