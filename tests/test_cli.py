@@ -34,4 +34,4 @@ def test_validate_reports_a_valid_draw(capsys: pytest.CaptureFixture[str]) -> No
 
 def test_runs_prints_a_summary(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--seed", "0", "--runs", "2", "--no-schedule"]) == 0
-    assert "ran 2 simulations" in capsys.readouterr().out
+    assert "Ran 2 simulations" in capsys.readouterr().out

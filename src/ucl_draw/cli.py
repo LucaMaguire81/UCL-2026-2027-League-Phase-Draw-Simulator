@@ -10,9 +10,9 @@ from .data import TEAMS
 from .draw import draw
 from .menu import run_menu
 from .models import Team
-from .output import format_output, format_validation, rich_available
+from .output import format_output, format_validation
 from .scheduling import schedule
-from .validator import validate, validate_schedule
+from .stats import MAX_RUNS, collect, format_stats
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -27,7 +27,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="show only this team's fixtures (full name or short name)",
     )
-    parser.add_argument("--runs", type=int, default=1, help="number of simulations to run")
+    parser.add_argument(
+        "--runs",
+        type=int,
+        default=1,
+        help="number of simulations; a statistics report is shown when greater than 1",
+    )
     parser.add_argument(
         "--format",
         choices=("table", "markdown", "json", "csv"),
@@ -65,15 +70,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.menu:
         return run_menu()
 
+    if max(1, args.runs) > 1:
+        return _run_many(args)
+
     team = None
     if args.team is not None:
         team = _find_team(args.team)
         if team is None:
             print(f"error: unknown team '{args.team}'", file=sys.stderr)
             return 2
-
-    if max(1, args.runs) > 1:
-        return _run_many(args)
 
     result = draw(TEAMS, seed=args.seed)
     scheduled = None if args.no_schedule else schedule(result, seed=args.seed)
@@ -83,7 +88,6 @@ def main(argv: list[str] | None = None) -> int:
         scheduled=scheduled,
         team=team,
         seed=args.seed,
-        rich=args.format == "table" and args.out is None and rich_available(),
     )
 
     if args.out is not None:
@@ -101,12 +105,9 @@ def main(argv: list[str] | None = None) -> int:
 
 def _run_many(args: argparse.Namespace) -> int:
     runs = max(1, args.runs)
-    with_problems = 0
-    for index in range(runs):
-        seed = None if args.seed is None else args.seed + index
-        result = draw(TEAMS, seed=seed)
-        scheduled = None if args.no_schedule else schedule(result, seed=seed)
-        if validate(result) or (scheduled is not None and validate_schedule(scheduled.schedule)):
-            with_problems += 1
-    print(f"ran {runs} simulations; {with_problems} with problems")
+    if runs > MAX_RUNS:
+        print(f"note: capping runs at {MAX_RUNS}", file=sys.stderr)
+        runs = MAX_RUNS
+    stats = collect(runs, seed=args.seed, with_calendar=not args.no_schedule)
+    print(format_stats(stats))
     return 0

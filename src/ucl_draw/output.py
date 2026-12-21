@@ -1,8 +1,7 @@
 """Formatting for the command-line output.
 
 Builds plain tables, Markdown, JSON and CSV from a draw and, when present, its
-calendar. The table format can use ``rich`` when it is installed, and falls back
-to plain text otherwise.
+calendar. Everything is standard library, so the output is fully predictable.
 """
 
 from __future__ import annotations
@@ -14,15 +13,6 @@ from collections.abc import Iterator
 
 from .models import DrawResult, Fixture, Scheduled, Team
 from .validator import validate, validate_schedule
-
-
-def rich_available() -> bool:
-    """Return True when the optional ``rich`` dependency is installed."""
-    try:
-        import rich  # noqa: F401
-    except ImportError:
-        return False
-    return True
 
 
 def _iter_with_matchday(
@@ -70,7 +60,6 @@ def format_output(
     scheduled: Scheduled | None,
     team: Team | None,
     seed: int | None,
-    rich: bool = False,
 ) -> str:
     """Render the draw (or one team's fixtures) in the requested format."""
     if team is not None:
@@ -114,16 +103,14 @@ def format_output(
         return render_csv(headers, display)
     if fmt == "markdown":
         return render_markdown(headers, display)
-    return render_table(headers, display, rich=rich)
+    return render_table(headers, display)
 
 
 def _cell(value: object) -> str:
     return "-" if value is None else str(value)
 
 
-def render_table(headers: tuple[str, ...], rows: list[tuple], *, rich: bool = False) -> str:
-    if rich and rich_available():
-        return _render_rich_table(headers, rows)
+def render_table(headers: tuple[str, ...], rows: list[tuple]) -> str:
     widths = [len(header) for header in headers]
     for row in rows:
         for index, cell in enumerate(row):
@@ -135,18 +122,6 @@ def render_table(headers: tuple[str, ...], rows: list[tuple], *, rich: bool = Fa
     lines = [line(headers), "  ".join("-" * width for width in widths)]
     lines.extend(line(row) for row in rows)
     return "\n".join(lines)
-
-
-def _render_rich_table(headers: tuple[str, ...], rows: list[tuple]) -> str:
-    from rich.console import Console
-    from rich.table import Table
-
-    console = Console(record=True, width=120)
-    table = Table(*headers)
-    for row in rows:
-        table.add_row(*(_cell(cell) for cell in row))
-    console.print(table)
-    return console.export_text().rstrip("\n")
 
 
 def render_markdown(headers: tuple[str, ...], rows: list[tuple]) -> str:
