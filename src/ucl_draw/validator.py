@@ -16,9 +16,11 @@ from .constraints import (
     is_forbidden_fixture,
     same_association,
 )
-from .models import DrawResult, Team
+from .models import DrawResult, Fixture, Schedule, Team
 
 POTS: tuple[int, ...] = (1, 2, 3, 4)
+EXPECTED_MATCHDAYS = 8
+EXPECTED_FIXTURES_PER_MATCHDAY = 18
 
 
 def validate(
@@ -73,4 +75,39 @@ def validate(
                     f"{team.name} faces {count} opponents from association {association}"
                 )
 
+    return problems
+
+
+def validate_schedule(schedule: Schedule) -> list[str]:
+    """Return every hard rule that the calendar breaks (empty list means valid).
+
+    The only hard rule is that each team plays exactly once per matchday, so
+    each matchday is a perfect matching of all teams.
+    """
+    problems: list[str] = []
+    if len(schedule.matchdays) != EXPECTED_MATCHDAYS:
+        problems.append(f"expected {EXPECTED_MATCHDAYS} matchdays, got {len(schedule.matchdays)}")
+    seen: set[Fixture] = set()
+    for day_number, day in enumerate(schedule.matchdays, start=1):
+        if len(day) != EXPECTED_FIXTURES_PER_MATCHDAY:
+            problems.append(
+                f"matchday {day_number} has {len(day)} fixtures, "
+                f"expected {EXPECTED_FIXTURES_PER_MATCHDAY}"
+            )
+        teams: list[Team] = []
+        for fixture in day:
+            if fixture in seen:
+                problems.append(
+                    f"{fixture.home.name} vs {fixture.away.name} appears in more than one matchday"
+                )
+            seen.add(fixture)
+            if fixture.home == fixture.away:
+                problems.append(f"{fixture.home.name} cannot play itself")
+            teams.extend((fixture.home, fixture.away))
+        counts: dict[Team, int] = {}
+        for team in teams:
+            counts[team] = counts.get(team, 0) + 1
+        repeated = sorted(team.name for team, count in counts.items() if count > 1)
+        if repeated:
+            problems.append(f"matchday {day_number} repeats a team: {', '.join(repeated)}")
     return problems
