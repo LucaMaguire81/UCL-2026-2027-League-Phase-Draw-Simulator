@@ -8,8 +8,9 @@ from pathlib import Path
 
 from .data import TEAMS
 from .draw import draw
-from .models import DrawResult, Scheduled, Team
-from .output import format_output, rich_available
+from .menu import run_menu
+from .models import Team
+from .output import format_output, format_validation, rich_available
 from .scheduling import schedule
 from .validator import validate, validate_schedule
 
@@ -19,6 +20,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="ucl-draw",
         description="Simulate the UEFA Champions League 2026/27 league phase draw and calendar.",
     )
+    parser.add_argument("--menu", action="store_true", help="open the interactive menu")
     parser.add_argument("--seed", type=int, default=None, help="seed for a reproducible simulation")
     parser.add_argument(
         "--team",
@@ -55,7 +57,13 @@ def _find_team(name: str) -> Team | None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if not argv:
+        return run_menu()
+
     args = build_parser().parse_args(argv)
+    if args.menu:
+        return run_menu()
 
     team = None
     if args.team is not None:
@@ -87,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         print(text)
 
     if args.validate:
-        _print_validation(result, scheduled)
+        print(format_validation(result, scheduled))
     return 0
 
 
@@ -102,30 +110,3 @@ def _run_many(args: argparse.Namespace) -> int:
             with_problems += 1
     print(f"ran {runs} simulations; {with_problems} with problems")
     return 0
-
-
-def _print_validation(result: DrawResult, scheduled: Scheduled | None) -> None:
-    problems = validate(result)
-    if problems:
-        print("draw problems:")
-        for problem in problems:
-            print(f"  - {problem}")
-    else:
-        print("draw: valid")
-
-    if scheduled is None:
-        return
-    calendar_problems = validate_schedule(scheduled.schedule)
-    if calendar_problems:
-        print("calendar problems:")
-        for problem in calendar_problems:
-            print(f"  - {problem}")
-    else:
-        print("calendar: valid")
-
-    derogations = list(scheduled.derogations)
-    print(f"calendar derogations: {len(derogations)}")
-    for message in derogations[:5]:
-        print(f"  - {message}")
-    if len(derogations) > 5:
-        print(f"  ... and {len(derogations) - 5} more")
