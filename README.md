@@ -156,29 +156,6 @@ docs/                # official UEFA reference documents
   bookkeeping is unlikely to pass unnoticed. It shares the rule definitions in
   `constraints.py` with the engine, so a bug in a rule itself would affect both.
 
-## What I learned
-
-- Writing a constraint solver with backtracking and a good variable-ordering
-  heuristic, and why search order matters.
-- Why a locally fair, uniform choice is not the same as a globally uniform
-  distribution.
-- That the matchday calendar is a graph factorisation problem, and that some
-  rules of the sport are genuinely unsatisfiable from a random draw.
-- How to keep the core pure and testable, with presentation and I/O separate.
-- That aggregate statistics can prove a property of the rules: the 39 pairings
-  that never occur in 1000 draws are exactly the ones the country rule forbids.
-- Automated testing, from unit tests to property-based tests, and CI.
-
-## Future work
-
-- Simulate match results and build the league table with the qualification
-  outcomes (the current scope stops at the draw and the calendar).
-- A joint draw and calendar optimiser to satisfy Article 17.02 fully.
-- Reject an incomplete or malformed team list at the entry point, instead of
-  silently dropping clubs whose pot is not 1 to 4.
-- A draw engine whose pairings are closer to uniform, and statistics over many
-  more simulations to measure it.
-
 ## Reference material
 
 The official UEFA documents used to build this simulator are in
