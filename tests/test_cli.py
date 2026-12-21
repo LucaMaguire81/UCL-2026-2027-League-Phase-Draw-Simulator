@@ -5,6 +5,7 @@ import json
 import pytest
 
 from ucl_draw.cli import main
+from ucl_draw.stats import MAX_RUNS
 
 
 def test_default_run_succeeds(capsys: pytest.CaptureFixture[str]) -> None:
@@ -35,3 +36,8 @@ def test_validate_reports_a_valid_draw(capsys: pytest.CaptureFixture[str]) -> No
 def test_runs_prints_a_summary(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--seed", "0", "--runs", "2", "--no-schedule"]) == 0
     assert "Ran 2 simulations" in capsys.readouterr().out
+
+
+def test_too_many_runs_is_refused(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--runs", str(MAX_RUNS + 1), "--no-schedule"]) == 2
+    assert "too many runs" in capsys.readouterr().err

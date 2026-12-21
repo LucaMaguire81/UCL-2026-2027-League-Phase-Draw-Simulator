@@ -12,7 +12,7 @@ from .menu import run_menu
 from .models import Team
 from .output import format_output, format_validation
 from .scheduling import schedule
-from .stats import MAX_RUNS, collect, format_stats
+from .stats import MAX_RUNS, WARN_RUNS, collect, format_stats
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -31,7 +31,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--runs",
         type=int,
         default=1,
-        help="number of simulations; a statistics report is shown when greater than 1",
+        help=(
+            "number of simulations; a statistics report is shown when greater "
+            f"than 1 (maximum {MAX_RUNS})"
+        ),
     )
     parser.add_argument(
         "--format",
@@ -106,8 +109,16 @@ def main(argv: list[str] | None = None) -> int:
 def _run_many(args: argparse.Namespace) -> int:
     runs = max(1, args.runs)
     if runs > MAX_RUNS:
-        print(f"note: capping runs at {MAX_RUNS}", file=sys.stderr)
-        runs = MAX_RUNS
+        print(
+            f"error: too many runs ({runs}); the maximum allowed is {MAX_RUNS}",
+            file=sys.stderr,
+        )
+        return 2
+    if runs > WARN_RUNS:
+        print(
+            f"note: {runs} runs may take a few minutes (about {runs} seconds or more)",
+            file=sys.stderr,
+        )
     stats = collect(runs, seed=args.seed, with_calendar=not args.no_schedule)
     print(format_stats(stats))
     return 0

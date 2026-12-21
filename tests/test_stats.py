@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from ucl_draw.stats import MAX_RUNS, collect, format_stats
+from ucl_draw.stats import MAX_RUNS, WARN_RUNS, collect, format_stats
 
 
 def test_collect_counts_runs() -> None:
@@ -27,3 +27,7 @@ def test_format_stats_has_the_sections() -> None:
 
 def test_max_runs_is_positive() -> None:
     assert MAX_RUNS >= 1
+
+
+def test_warning_threshold_is_below_the_maximum() -> None:
+    assert 0 < WARN_RUNS < MAX_RUNS

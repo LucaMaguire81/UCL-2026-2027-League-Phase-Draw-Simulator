@@ -15,7 +15,8 @@ from .draw import draw
 from .scheduling import schedule
 from .validator import validate, validate_schedule
 
-MAX_RUNS = 200
+MAX_RUNS = 500
+WARN_RUNS = 50
 TOTAL_POSSIBLE_PAIRS = len(TEAMS) * (len(TEAMS) - 1) // 2
 
 
